@@ -1,18 +1,18 @@
-# phpstan-no-objects-built-without-their-factory-methods
+# phpstan-no-building-objects-by-unserializing-database-fetches-or-reflection
 
 A PHPStan rule that reports calls that build an object without its factory method. Such an object skips the checks its factory method makes, so it can hold what no other object of its class can.
 
 ## Installation
 
 ```sh
-composer require --dev ianflanagan1/phpstan-no-objects-built-without-their-factory-methods
+composer require --dev ianflanagan1/phpstan-no-building-objects-by-unserializing-database-fetches-or-reflection
 ```
 
 With [phpstan/extension-installer](https://github.com/phpstan/extension-installer) the package is enabled automatically. Otherwise, include it in your `phpstan.neon`:
 
 ```neon
 includes:
-    - vendor/ianflanagan1/phpstan-no-objects-built-without-their-factory-methods/rules.neon
+    - vendor/ianflanagan1/phpstan-no-building-objects-by-unserializing-database-fetches-or-reflection/rules.neon
 ```
 
 Requires PHP 8.3+ and PHPStan 2.4+.
@@ -21,11 +21,11 @@ Requires PHP 8.3+ and PHPStan 2.4+.
 
 | Identifier | Reports |
 |---|---|
-| `noObjectsBuiltWithoutTheirFactoryMethods.use` | `mysqli_fetch_object()`, `pg_fetch_object()`, `PDOStatement::fetchObject()`, `mysqli_result::fetch_object()` |
-| `noObjectsBuiltWithoutTheirFactoryMethods.use` | `PDO::FETCH_CLASS`, `PDO::FETCH_INTO` |
-| `noObjectsBuiltWithoutTheirFactoryMethods.use` | `unserialize()` |
-| `noObjectsBuiltWithoutTheirFactoryMethods.use` | `ReflectionClass::newInstanceWithoutConstructor()` |
-| `noObjectsBuiltWithoutTheirFactoryMethods.use` | `ReflectionClass::newLazyGhost()`, `ReflectionClass::newLazyProxy()`, `ReflectionClass::resetAsLazyGhost()`, `ReflectionClass::resetAsLazyProxy()` |
+| `noBuildingObjectsByUnserializingDatabaseFetchesOrReflection.use` | `mysqli_fetch_object()`, `pg_fetch_object()`, `PDOStatement::fetchObject()`, `mysqli_result::fetch_object()` |
+| `noBuildingObjectsByUnserializingDatabaseFetchesOrReflection.use` | `PDO::FETCH_CLASS`, `PDO::FETCH_INTO` |
+| `noBuildingObjectsByUnserializingDatabaseFetchesOrReflection.use` | `unserialize()` |
+| `noBuildingObjectsByUnserializingDatabaseFetchesOrReflection.use` | `ReflectionClass::newInstanceWithoutConstructor()` |
+| `noBuildingObjectsByUnserializingDatabaseFetchesOrReflection.use` | `ReflectionClass::newLazyGhost()`, `ReflectionClass::newLazyProxy()`, `ReflectionClass::resetAsLazyGhost()`, `ReflectionClass::resetAsLazyProxy()` |
 
 A use is found however it is written: a call, a first-class callable such as `mysqli_fetch_object(...)`, or a callable named in a string or an array. A method is found on any class below the one listed.
 

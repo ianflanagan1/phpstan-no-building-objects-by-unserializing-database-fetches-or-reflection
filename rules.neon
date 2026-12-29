@@ -1,28 +1,28 @@
 services:
-    noObjectsBuiltWithoutTheirFactoryMethodsBan:
-        class: IanFlanagan\PhpstanRules\NoObjectsBuiltWithoutTheirFactoryMethods\UncheckedObjectsBan
+    noBuildingObjectsByUnserializingDatabaseFetchesOrReflectionBan:
+        class: IanFlanagan\PhpstanRules\NoBuildingObjectsByUnserializingDatabaseFetchesOrReflection\UncheckedObjectsBan
         autowired: false
     -
         class: IanFlanagan\PhpstanNameBans\BannedUsesRule
         arguments:
-            ban: @noObjectsBuiltWithoutTheirFactoryMethodsBan
+            ban: @noBuildingObjectsByUnserializingDatabaseFetchesOrReflectionBan
         tags:
             - phpstan.rules.rule
     -
         class: IanFlanagan\PhpstanNameBans\BannedFunctionCallablesRule
         arguments:
-            ban: @noObjectsBuiltWithoutTheirFactoryMethodsBan
+            ban: @noBuildingObjectsByUnserializingDatabaseFetchesOrReflectionBan
         tags:
             - phpstan.rules.rule
     -
         class: IanFlanagan\PhpstanNameBans\BannedMethodCallablesRule
         arguments:
-            ban: @noObjectsBuiltWithoutTheirFactoryMethodsBan
+            ban: @noBuildingObjectsByUnserializingDatabaseFetchesOrReflectionBan
         tags:
             - phpstan.rules.rule
     -
         class: IanFlanagan\PhpstanNameBans\BannedStaticMethodCallablesRule
         arguments:
-            ban: @noObjectsBuiltWithoutTheirFactoryMethodsBan
+            ban: @noBuildingObjectsByUnserializingDatabaseFetchesOrReflectionBan
         tags:
             - phpstan.rules.rule

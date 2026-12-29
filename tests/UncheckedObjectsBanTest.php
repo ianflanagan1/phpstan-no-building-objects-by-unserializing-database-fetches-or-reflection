@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoObjectsBuiltWithoutTheirFactoryMethods\Tests;
+namespace IanFlanagan\PhpstanRules\NoBuildingObjectsByUnserializingDatabaseFetchesOrReflection\Tests;
 
 use IanFlanagan\PhpstanNameBans\BannedFunctionCallablesRule;
 use IanFlanagan\PhpstanNameBans\BannedMethodCallablesRule;

@@ -1,5 +1,5 @@
 {
-    "name": "ianflanagan1/phpstan-no-objects-built-without-their-factory-methods",
+    "name": "ianflanagan1/phpstan-no-building-objects-by-unserializing-database-fetches-or-reflection",
     "description": "PHPStan rule reporting calls that build an object without its factory method",
     "type": "phpstan-extension",
     "license": "MIT",
@@ -34,12 +34,12 @@
     ],
     "autoload": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoObjectsBuiltWithoutTheirFactoryMethods\\": "src/"
+            "IanFlanagan\\PhpstanRules\\NoBuildingObjectsByUnserializingDatabaseFetchesOrReflection\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoObjectsBuiltWithoutTheirFactoryMethods\\Tests\\": "tests/"
+            "IanFlanagan\\PhpstanRules\\NoBuildingObjectsByUnserializingDatabaseFetchesOrReflection\\Tests\\": "tests/"
         },
         "classmap": [
             "tests/data/"
